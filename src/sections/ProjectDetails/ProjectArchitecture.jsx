@@ -13,21 +13,29 @@ export function ProjectArchitecture({ project }) {
 
   return (
     <Reveal triggerOnMount delay={0.1}>
-      <section aria-labelledby="project-architecture-heading" className="space-y-5">
-        <div className="space-y-1">
-          <p className="tech-label text-primary">Architecture</p>
+      <section aria-labelledby="project-architecture-heading" className="space-y-6">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <p className="tech-label text-primary">Architecture</p>
+          </div>
           <h2
             id="project-architecture-heading"
-            className="font-heading text-2xl font-bold text-text"
+            className="font-heading text-2xl font-bold text-text sm:text-3xl"
           >
             {isLayeredSystem ? 'System Architecture' : 'Implementation Overview'}
           </h2>
-          <p className="max-w-3xl text-sm text-text-secondary sm:text-base">
+          <p className="max-w-3xl text-sm leading-relaxed text-text-secondary sm:text-base">
             {architecture.summary}
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface-muted/70 p-4 workspace-grid-bg sm:p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-border-strong bg-surface-muted/75 p-5 workspace-grid-bg sm:p-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-primary/70 via-secondary/60 to-accent/70"
+          />
+
           <div
             className={
               architecture.layers.length === 3
@@ -37,15 +45,15 @@ export function ProjectArchitecture({ project }) {
           >
             {architecture.layers.map((layer, index) => (
               <div key={layer.name} className="contents">
-                <article className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-4 shadow-[var(--shadow-sm)]">
-                  <div className="space-y-2">
+                <article className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface/95 p-5 shadow-[var(--shadow-sm)]">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
                         <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{layer.name}</span>
                       </span>
                       <span className="font-mono text-[11px] text-text-muted">
-                        0{index + 1}
+                        LAYER // 0{index + 1}
                       </span>
                     </div>
                     <p className="text-xs leading-relaxed text-text-secondary sm:text-sm">
@@ -53,7 +61,7 @@ export function ProjectArchitecture({ project }) {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5 border-t border-border pt-3">
                     {layer.items.map((item) => (
                       <Badge key={`${layer.name}-${item}`} variant="default">
                         {item}

@@ -1,88 +1,61 @@
-# Design System — SANGARA.
+# Design System — SANGARA. (Spatial Systems Studio)
 
 ## 1. Visual Identity
 
 - **Brand:** `SANGARA.` — Sangara Narayanan S (`Java Full Stack Developer` | `Software Engineer | Problem Solver`)
-- **Concept:** Engineer's Digital Workspace
-- **Aesthetic:** Editorial precision paired with subtle technical grid geometry, crisp hairline borders, restrained radial glow, controlled shadows, and high-contrast typography without heavy glassmorphism.
+- **Concept:** **Spatial Systems Studio** — deep obsidian dark primary experience paired with an intentional alabaster light adaptation, layered atmospheric depth, expressive Space Grotesk display typography, and selective translucent glass surfaces.
 
 ## 2. Color Tokens
 
 Defined in `src/styles/themes.css` and exposed to Tailwind CSS v4 via `@theme inline` in `src/styles/globals.css`.
 
-### Dark Theme (`[data-theme="dark"]`, Default Fallback)
+### Dark Theme (`[data-theme="dark"]`, Primary Visual Experience)
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--color-bg` | `#0B0F19` | Primary viewport background |
-| `--color-surface` | `#141B2A` | Cards, panels, mobile drawer |
-| `--color-surface-elevated` | `#1A2336` | Hover states, secondary buttons, badges |
-| `--color-surface-muted` | `#0F1524` | Footer and secondary bands |
-| `--color-primary` | `#4D8DFF` | Primary actions, active links, key accents |
-| `--color-primary-hover` | `#6BA1FF` | Interactive hover for primary buttons |
-| `--color-primary-soft` | `rgba(77, 141, 255, 0.14)` | Soft active tint |
-| `--color-primary-contrast` | `#081226` | Text on primary-filled surfaces |
-| `--color-accent` | `#B8F36B` | Technical highlights, status indicators |
-| `--color-accent-text` | `#B8F36B` | Accessible accent text on dark surfaces |
-| `--color-success` / `-text` / `-soft` | `#34D399` / `#6EE7B7` / `14%` | Positive status badges & confirmations |
-| `--color-warning` / `-text` / `-soft` | `#FBBF24` / `#FCD34D` / `14%` | Caution / pending status badges |
-| `--color-text` | `#EEF2FF` | Primary headings and body copy |
-| `--color-text-secondary` | `#A6B3CC` | Supporting descriptions |
-| `--color-text-muted` | `#8D9BB8` | Captions and metadata (WCAG AA on elevated surfaces) |
-| `--color-border` / `--color-border-strong` | `rgba(148, 163, 184, 0.16)` / `0.30` | Structural borders |
+| `--color-bg` | `#06070B` | Deep obsidian canvas |
+| `--color-surface` | `#0D111C` | Primary panels and cards |
+| `--color-surface-elevated` | `#141A29` | Interactive pills and secondary surfaces |
+| `--color-surface-muted` | `#090B12` | Footer and recessed bands |
+| `--color-surface-glass` | `rgba(13, 17, 28, 0.74)` | Floating glass navbar & drawer |
+| `--color-primary` | `#4E8CFF` | Electric blue primary actions & focus accents |
+| `--color-primary-hover` | `#6CA3FF` | Primary hover state |
+| `--color-primary-contrast` | `#060B18` | Text on primary-filled buttons |
+| `--color-secondary` / `-text` | `#8B5CF6` / `#B79BFF` | Violet secondary spatial accent & badges |
+| `--color-accent` / `-text` | `#B8F36B` | Controlled lime live-signal indicator |
+| `--color-success` / `-text` | `#34D399` / `#6EE7B7` | Positive status badges |
+| `--color-warning` / `-text` | `#FBBF24` / `#FCD34D` | Pending asset status badges |
+| `--color-text` / `-secondary` / `-muted` | `#F2F5FF` / `#A8B4CF` / `#8A98B5` | WCAG AA accessible text hierarchy |
+| `--color-border` / `--color-border-strong` | `rgba(148, 163, 184, 0.14)` / `0.26` | Hairline structural borders |
 | `--color-focus-ring` | `#B8F36B` | `:focus-visible` accessibility outline |
 
-### Light Theme (`[data-theme="light"]`)
+### Light Theme (`[data-theme="light"]`, Intentional Adaptation)
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--color-bg` | `#F7F8FC` | Primary viewport background |
-| `--color-surface` | `#FFFFFF` | Cards, panels, mobile drawer |
-| `--color-surface-elevated` | `#F0F3FA` | Nested chips, hover surfaces |
-| `--color-surface-muted` | `#E9EEF8` | Footer and subtle secondary bands |
-| `--color-primary` | `#2463D8` | Primary actions, active links, key accents |
-| `--color-primary-hover` | `#1B4EB3` | Interactive hover for primary buttons |
-| `--color-primary-soft` | `rgba(36, 99, 216, 0.10)` | Soft active tint |
-| `--color-primary-contrast` | `#FFFFFF` | Text on primary-filled surfaces |
-| `--color-accent` | `#75A832` | Technical highlights, status dots |
-| `--color-accent-text` | `#4F771E` | WCAG-compliant accent text on light surfaces |
-| `--color-success` / `-text` / `-soft` | `#16A34A` / `#15803D` / `10%` | Positive status badges |
-| `--color-warning` / `-text` / `-soft` | `#D97706` / `#B45309` / `11%` | Caution / pending status badges |
-| `--color-text` | `#0E1525` | Primary headings and body copy |
-| `--color-text-secondary` | `#475569` | Supporting descriptions |
-| `--color-text-muted` | `#526075` | Captions and metadata (WCAG AA on elevated surfaces) |
-| `--color-border` / `--color-border-strong` | `rgba(15, 23, 42, 0.11)` / `0.22` | Structural borders |
-| `--color-focus-ring` | `#2463D8` | `:focus-visible` accessibility outline |
+| `--color-bg` | `#F4F5FA` | Cool alabaster canvas |
+| `--color-surface` | `#FFFFFF` | Primary panels and cards |
+| `--color-surface-elevated` | `#ECEFF6` | Interactive pills and hover surfaces |
+| `--color-surface-muted` | `#E6E9F2` | Footer and recessed bands |
+| `--color-surface-glass` | `rgba(255, 255, 255, 0.82)` | Floating glass navbar & drawer |
+| `--color-primary` / `-hover` | `#2459D8` / `#1B46B3` | Electric royal blue actions |
+| `--color-primary-contrast` | `#FFFFFF` | Text on primary-filled buttons |
+| `--color-secondary` / `-text` | `#6D3FE0` / `#5A2EC7` | Violet secondary accent & badges |
+| `--color-accent` / `-text` | `#5F9224` / `#466E18` | Controlled botanical lime accent |
+| `--color-text` / `-secondary` / `-muted` | `#0B0F1A` / `#425066` / `#526075` | WCAG AA accessible text hierarchy |
+| `--color-border` / `--color-border-strong` | `rgba(15, 23, 42, 0.10)` / `0.22` | Hairline structural borders |
+| `--color-focus-ring` | `#2459D8` | `:focus-visible` accessibility outline |
 
-## 3. Typography
+## 3. Typography & Utilities
 
-Loaded via Google Fonts in `index.html` with `display=swap`, trimmed font weights, and system fallbacks:
+- **Headings (`--font-heading`):** `Space Grotesk` (`600`, `700`), `-0.03em` tracking (`-0.035em` on `.display-heading`), `1.03–1.1` line-height.
+- **Body (`--font-body`):** `Inter` (`400`, `500`, `600`), `1.65` line-height.
+- **Technical Labels (`--font-mono` / `.tech-label`):** `JetBrains Mono` (`400`, `500`, `600`), `0.75rem`, uppercase, `0.1em` letter-spacing.
+- **Atmospheric & Glass Utilities:** `.workspace-grid-bg` (`48px` coordinate grid), `.workspace-radial-glow` (non-repeating electric-blue, violet, and subtle lime atmospheric radial mesh), `.glass-panel` (`backdrop-filter: blur(14px)`), `.gradient-text-spatial`.
 
-- **Headings (`--font-heading` / `font-heading`):** `Space Grotesk` (`600`, `700`), `-0.025em` tracking, `1.15` line-height
-- **Body (`--font-body` / `font-sans`):** `Inter` (`400`, `500`, `600`), `1.65` line-height
-- **Technical Labels (`--font-mono` / `font-mono` / `.tech-label`):** `JetBrains Mono` (`400`, `500`, `600`), `0.75rem`, weight `500`, uppercase, `0.08em` letter-spacing
+## 4. Layout & Reusable Primitives (Milestone R1)
 
-## 4. Layout, Spacing & Primitives
-
-- `Container`: `max-w-4xl` (`narrow`), `max-w-6xl` (`default`), `max-w-7xl` (`wide`) with `px-4 sm:px-6 lg:px-8`.
-- `SectionContainer`: `py-12 sm:py-16 lg:py-20` with `scroll-mt-20` (paired with `scroll-padding-top: calc(var(--header-height) + 1rem)` on `html`) for accurate sticky-header anchor alignment.
-- `Button`: Variants `primary`, `secondary`, `outline`, `ghost`; sizes `sm`, `md`, `lg`; supports `disabled`, `loading`, `leftIcon`, `rightIcon`, internal `to`, and external `href`.
-- `IconButton`: Accessible icon-only trigger with required `aria-label`.
-- `Badge`: Variants `default`, `primary`, `success`, `warning`.
-- `SectionHeader`: Standardized eyebrow, heading (`h2` default, configurable via `as`), description, and left/center alignment.
-- **Homepage Section Rhythm (`Hero`, `About`, `Skills`, `Projects`, `Experience`, `Achievements`, `Certifications`, `Education`, `Contact`):** Separated by hairline `border-b border-border/70` rules; `HeroSection` pairs a 7-column editorial text block with a 5-column `HeroVisual` specification card (`EngineerProfile.java`), `SkillCategory` uses mapped Lucide icons without proficiency bars, `FeaturedProjects` uses distinct CSS concept previews (`PROJECT // 01`–`03`) until screenshots are supplied, `ExperienceSection` renders a vertical timeline rail on desktop and stacked cards on mobile, `AchievementsSection` pairs an asymmetric project spotlight with an academic metric panel, `CertificationsSection` renders asset-aware placeholders for pending uploads, and `ContactSection` pairs `mailto:` + clipboard copy actions with verified social channels.
-- **Project Archive & Case Studies (`/projects`, `/projects/:slug`):** Category filter buttons use `aria-pressed` state tokens; `ProjectPreviewMedia` renders shared CSS interface concepts (`IPL 2026`, `QuickBite`, `Flixx`, `EchoPolish`) explicitly labeled `Concept Only` until real screenshots exist; `ProjectArchitecture` uses responsive arrow-connected layer cards; `ProjectGallery` supports lazy-loaded screenshots and an Escape-dismissible `role="dialog"` lightbox.
-- **Lazy Route States:** `Reveal` supports `triggerOnMount` for route-mounted archive and case-study sections so below-the-fold content never remains hidden before scrolling, and `LazyRoute` renders a subtle `role="status"` surface placeholder during async chunk resolution.
-
-## 5. Theme Initialization & Persistence
-
-1. Pre-paint inline script in `index.html` resolves `localStorage.getItem('sangara-theme')` or falls back to `prefers-color-scheme: light` / `dark`.
-2. Sets `data-theme`, `style.colorScheme`, and `<meta name="theme-color">` prior to React mount to avoid FOUC.
-3. `ThemeProvider` syncs DOM attributes, persists user toggles, and tracks OS theme changes when no manual preference exists.
-4. `ThemeToggle` provides keyboard-accessible dark/light switching (`aria-label`, `aria-pressed`).
-
-## 6. Motion & Accessibility Rules
-
-- `<MotionConfig reducedMotion="user">` wraps the application root.
-- `Reveal` checks `useReducedMotion()` and `IntersectionObserver` support before applying subtle entrance transitions (`amount: 'some'`), ensuring content is never stuck hidden if JavaScript or observation fails.
-- CSS `@media (prefers-reduced-motion: reduce)` disables smooth scrolling and collapses transition/animation durations.
+- **Floating Glass `Navbar`:** Translucent pill-container header with geometric brand emblem, pill-tab route navigation, `ThemeToggle`, `Download Resume`, and floating glass mobile drawer with Escape focus restoration.
+- **Editorial `Footer`:** Asymmetrical 12-column closing band with top ambient hairline gradient, oversized `SANGARA.` wordmark, violet title badge, direct `mailto:` pill, and external profile pills.
+- **UI Primitives:** Full-pill `Button` (`primary`, `secondary`, `outline`, `ghost`), `Badge` (`default`, `primary`, `violet`, `success`, `warning`), editorial `SectionHeader` (`TextMaskReveal` + accent dot eyebrow), and pill `ThemeToggle`.
+- **Motion Primitives:** `Reveal`, `TextMaskReveal`, `TiltCard`, and `MagneticButton` (using `m` from `framer-motion` under `<LazyMotion features={domAnimation}>`, automatically bypassing pointer effects on coarse pointers and reduced motion).

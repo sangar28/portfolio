@@ -8,10 +8,14 @@
   --color-surface: var(--color-surface);
   --color-surface-elevated: var(--color-surface-elevated);
   --color-surface-muted: var(--color-surface-muted);
+  --color-surface-glass: var(--color-surface-glass);
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
   --color-primary-soft: var(--color-primary-soft);
   --color-primary-contrast: var(--color-primary-contrast);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-text: var(--color-secondary-text);
+  --color-secondary-soft: var(--color-secondary-soft);
   --color-accent: var(--color-accent);
   --color-accent-text: var(--color-accent-text);
   --color-accent-soft: var(--color-accent-soft);
@@ -63,7 +67,7 @@
   h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.025em;
-    line-height: 1.15;
+    line-height: 1.12;
     color: var(--color-text);
   }
 
@@ -96,10 +100,59 @@
 
 .workspace-radial-glow {
   background-image:
-    radial-gradient(ellipse 65% 55% at 18% 0%, var(--color-glow-primary), transparent 72%),
-    radial-gradient(ellipse 50% 45% at 84% 8%, var(--color-glow-accent), transparent 70%);
+    radial-gradient(ellipse 62% 52% at 16% 0%, var(--color-glow-primary), transparent 72%),
+    radial-gradient(ellipse 52% 48% at 84% 10%, var(--color-glow-violet), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 50% 8%, var(--color-glow-accent), transparent 68%);
   background-repeat: no-repeat;
   background-size: 100% 100%;
+}
+
+.glass-panel {
+  background-color: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.display-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+.gradient-text-brand,
+.gradient-text-spatial {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  background-image: var(--gradient-brand);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 18px 40px -10px rgba(139, 92, 246, 0.55);
+}
+
+.btn-outline-glass {
+  background-color: var(--color-surface-glass);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-outline-glass:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .tech-label {

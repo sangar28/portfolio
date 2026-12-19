@@ -1,102 +1,116 @@
 import { Briefcase, Calendar, Clock, MapPin, Users } from 'lucide-react';
 import { Reveal } from '../../components/common/Reveal';
 import { SectionContainer } from '../../components/common/SectionContainer';
+import { TiltCard } from '../../components/common/TiltCard';
 import { Badge } from '../../components/ui/Badge';
 import { SectionHeader } from '../../components/ui/SectionHeader';
 import { experiences } from '../../data/experience';
+import { cn } from '../../utils/cn';
 
 export function ExperienceSection({ items = experiences }) {
   return (
     <SectionContainer
       id="experience"
       labelledBy="experience-heading"
+      containerSize="wide"
       className="border-b border-border/70"
     >
-      <div className="space-y-10">
+      <div className="space-y-12">
         <Reveal>
           <SectionHeader
-            eyebrow="04 / Experience"
-            heading="Engineering Internships"
+            align="center"
+            eyebrow="Internships"
+            heading="Experience"
             headingId="experience-heading"
-            description="Hands-on industry internships delivering full-stack web applications in collaborative offline team environments."
+            description="Verified offline internship engagements delivering collaborative full-stack web applications."
           />
         </Reveal>
 
-        <ol className="relative space-y-6 before:absolute before:top-3 before:bottom-3 before:left-[15px] before:w-px before:bg-border md:before:left-[191px]">
+        <ol className="relative space-y-8 before:absolute before:top-3 before:bottom-3 before:left-5 before:w-0.5 before:gradient-brand before:opacity-45 md:before:left-1/2 md:before:-translate-x-1/2">
           {items.map((item, index) => {
             const displayTimeframe = item.period ? `${item.period} (${item.year})` : String(item.year);
+            const isRightSide = index % 2 === 1;
 
             return (
-              <li key={item.id} className="relative pl-10 md:pl-0">
-                <Reveal delay={index * 0.06}>
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-[172px_minmax(0,1fr)] md:gap-10">
-                    {/* Timeline node dot */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-5 left-[9px] inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-primary bg-bg md:left-[185px]"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    </span>
+              <li
+                key={item.id}
+                className="relative pl-12 md:grid md:grid-cols-2 md:items-center md:gap-12 md:pl-0"
+              >
+                {/* Centered gradient timeline node */}
+                <span
+                  aria-hidden="true"
+                  className="gradient-brand absolute top-6 left-1.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full text-white shadow-[var(--shadow-glow)] md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
+                >
+                  <Briefcase className="h-3.5 w-3.5" />
+                </span>
 
-                    {/* Left rail: verified year & duration metadata */}
-                    <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-end md:pt-3 md:text-right">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-primary">
-                        <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{displayTimeframe}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-text-muted">
-                        <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>{item.duration}</span>
-                      </span>
-                    </div>
+                <div
+                  className={cn(
+                    'min-w-0',
+                    isRightSide ? 'md:col-start-2' : 'md:col-start-1'
+                  )}
+                >
+                  <Reveal delay={index * 0.06}>
+                    <TiltCard maxTilt={2}>
+                      <article className="glass-panel relative overflow-hidden rounded-2xl border border-border-strong p-6 shadow-[var(--shadow-sm)] transition-colors hover:border-primary/50 sm:p-7">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px gradient-brand opacity-75"
+                        />
 
-                    {/* Right rail: organization, role, description & verified highlights */}
-                    <article className="min-w-0 rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-sm)] transition-colors hover:border-primary/40 sm:p-6">
-                      <div className="flex flex-col justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-start">
-                        <div className="space-y-1">
-                          <div className="inline-flex items-center gap-2 text-primary">
-                            <Briefcase className="h-4 w-4 shrink-0" aria-hidden="true" />
-                            <span className="tech-label">{item.organization}</span>
+                        <div className="space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent-text">
+                              <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <span>{displayTimeframe}</span>
+                            </span>
+
+                            <span className="inline-flex items-center gap-1 font-mono text-xs text-text-muted">
+                              <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                              <span>{item.duration}</span>
+                            </span>
                           </div>
-                          <h3 className="font-heading text-xl font-semibold text-text">
-                            {item.role}
-                          </h3>
+
+                          <div className="space-y-1">
+                            <p className="tech-label text-primary">{item.organization}</p>
+                            <h3 className="font-heading text-xl font-bold text-text">
+                              {item.role}
+                            </h3>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="default" icon={<MapPin className="h-3 w-3" />}>
+                              {item.mode}
+                            </Badge>
+                            <Badge variant="secondary" icon={<Users className="h-3 w-3" />}>
+                              {item.type}
+                            </Badge>
+                          </div>
+
+                          <p className="text-sm leading-relaxed text-text-secondary">
+                            {item.description}
+                          </p>
+
+                          {item.highlights && item.highlights.length > 0 && (
+                            <ul
+                              className="flex flex-wrap gap-1.5 pt-1"
+                              aria-label={`${item.organization} verified experience areas`}
+                            >
+                              {item.highlights.map((highlight) => (
+                                <li
+                                  key={`${item.id}-${highlight}`}
+                                  className="rounded-lg border border-border bg-surface-elevated/70 px-2.5 py-1 font-mono text-xs text-text-secondary"
+                                >
+                                  {highlight}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="default" icon={<MapPin className="h-3 w-3" />}>
-                            {item.mode}
-                          </Badge>
-                          <Badge variant="primary" icon={<Users className="h-3 w-3" />}>
-                            {item.type}
-                          </Badge>
-                        </div>
-                      </div>
-
-                      <div className="mt-4 space-y-4">
-                        <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
-                          {item.description}
-                        </p>
-
-                        {item.highlights && item.highlights.length > 0 && (
-                          <ul
-                            className="flex flex-wrap gap-2"
-                            aria-label={`${item.organization} verified experience areas`}
-                          >
-                            {item.highlights.map((highlight) => (
-                              <li
-                                key={`${item.id}-${highlight}`}
-                                className="rounded-md border border-border bg-surface-muted/80 px-2.5 py-1 font-mono text-xs text-text-secondary"
-                              >
-                                {highlight}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </article>
-                  </div>
-                </Reveal>
+                      </article>
+                    </TiltCard>
+                  </Reveal>
+                </div>
               </li>
             );
           })}

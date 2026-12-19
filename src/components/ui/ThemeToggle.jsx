@@ -16,15 +16,22 @@ export function ThemeToggle({ className }) {
       aria-pressed={isDark}
       title={nextThemeLabel}
       className={cn(
-        'inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 font-mono text-xs font-medium text-text transition-colors hover:border-primary hover:bg-surface-elevated',
+        'inline-flex h-9 items-center gap-2 rounded-full border border-border-strong bg-surface-elevated/80 px-3.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:border-primary/60 hover:bg-surface',
         className
       )}
     >
-      {isDark ? (
-        <Sun className="h-4 w-4 text-accent-text" aria-hidden="true" />
-      ) : (
-        <Moon className="h-4 w-4 text-primary" aria-hidden="true" />
-      )}
+      <span
+        className={cn(
+          'inline-flex h-5 w-5 items-center justify-center rounded-full',
+          isDark ? 'bg-accent-soft text-accent-text' : 'bg-primary-soft text-primary'
+        )}
+      >
+        {isDark ? (
+          <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </span>
       <span className="hidden sm:inline">{isDark ? 'DARK' : 'LIGHT'}</span>
     </button>
   );

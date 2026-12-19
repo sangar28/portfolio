@@ -37,7 +37,7 @@ export function Reveal({
     <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some', margin: '0px 0px 160px 0px' }}
+      viewport={{ once: true, amount: 'some', margin: '800px 0px 200px 0px' }}
       transition={{
         duration,
         delay,

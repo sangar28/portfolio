@@ -17,6 +17,10 @@ export default defineConfig({
               name: 'motion-vendor',
               test: /[\\/]node_modules[\\/]framer-motion[\\/]/,
             },
+            {
+              name: 'three-vendor',
+              test: /[\\/]node_modules[\\/](three|@react-three|three-stdlib)[\\/]/,
+            },
           ],
         },
       },

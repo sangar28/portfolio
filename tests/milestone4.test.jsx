@@ -173,11 +173,39 @@ describe('Homepage Milestone 4 sections', () => {
     }
   });
 
+  it('renders Coding Profiles with verified LeetCode and HackerRank links and highlights', () => {
+    renderHomePage();
+
+    const coding = document.getElementById('coding');
+    expect(coding).toBeInTheDocument();
+
+    expect(within(coding).getByRole('heading', { name: /leetcode/i })).toBeInTheDocument();
+    expect(within(coding).getByRole('heading', { name: /hackerrank/i })).toBeInTheDocument();
+    expect(within(coding).getByText('5 stars in C')).toBeInTheDocument();
+    expect(within(coding).getByText('3 stars in Python')).toBeInTheDocument();
+
+    const visitLinks = within(coding).getAllByRole('link', { name: /visit profile/i });
+    expect(visitLinks).toHaveLength(2);
+    expect(visitLinks[0]).toHaveAttribute('href', 'https://leetcode.com/u/sangar___28/');
+    expect(visitLinks[0]).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(visitLinks[1]).toHaveAttribute('href', 'https://www.hackerrank.com/profile/sangara_narayan1');
+    expect(visitLinks[1]).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
   it('resolves all navbar section anchors on the homepage and supports theme toggling', async () => {
     const user = userEvent.setup();
     renderHomePage('dark');
 
-    for (const sectionId of ['about', 'skills', 'projects', 'experience', 'achievements', 'contact']) {
+    for (const sectionId of [
+      'about',
+      'skills',
+      'projects',
+      'experience',
+      'achievements',
+      'certifications',
+      'coding',
+      'contact',
+    ]) {
       expect(document.getElementById(sectionId)).toBeInTheDocument();
     }
 

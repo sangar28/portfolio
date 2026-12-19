@@ -9,7 +9,7 @@ export function RootLayout() {
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-bg text-text workspace-grid-bg">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] workspace-radial-glow"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[620px] workspace-radial-glow"
       />
       <ScrollToTop />
       <SkipLink />

@@ -6,6 +6,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { routes } from '../src/app/router';
 import { ThemeProvider } from '../src/components/common/ThemeProvider';
 import { Reveal } from '../src/components/common/Reveal';
+import { MagneticButton } from '../src/components/common/MagneticButton';
+import { TextMaskReveal } from '../src/components/common/TextMaskReveal';
+import { TiltCard } from '../src/components/common/TiltCard';
 import { Badge } from '../src/components/ui/Badge';
 import { Button } from '../src/components/ui/Button';
 import { SectionHeader } from '../src/components/ui/SectionHeader';
@@ -36,6 +39,8 @@ describe('Navbar, Footer, and Reusable UI', () => {
       ['Projects', '/#projects'],
       ['Experience', '/#experience'],
       ['Achievements', '/#achievements'],
+      ['Certifications', '/#certifications'],
+      ['Coding Profiles', '/#coding'],
       ['Contact', '/#contact'],
     ];
 
@@ -44,7 +49,9 @@ describe('Navbar, Footer, and Reusable UI', () => {
     }
 
     expect(screen.getByRole('button', { name: /switch to light theme/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /download resume/i })).toBeDisabled();
+    expect(
+      within(screen.getByRole('banner')).getByRole('button', { name: /download resume/i })
+    ).toBeDisabled();
   });
 
   it('opens and closes mobile navigation drawer on selection and Escape', async () => {
@@ -114,21 +121,35 @@ describe('Navbar, Footer, and Reusable UI', () => {
       <div>
         <SectionHeader eyebrow="Module" heading="Reusable Kit" description="Verified primitives" />
         <Badge variant="success">Verified</Badge>
+        <Badge variant="violet">Spatial</Badge>
         <Button loading>Saving</Button>
         <Reveal>
           <p>Visible content</p>
         </Reveal>
+        <TextMaskReveal triggerOnMount>
+          <p>Masked headline</p>
+        </TextMaskReveal>
+        <TiltCard>
+          <p>Tilted surface</p>
+        </TiltCard>
+        <MagneticButton>
+          <span>Magnetic action</span>
+        </MagneticButton>
       </div>
     );
 
     expect(screen.getByText('Module')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Reusable Kit' })).toBeInTheDocument();
     expect(screen.getByText('Verified')).toBeInTheDocument();
+    expect(screen.getByText('Spatial')).toBeInTheDocument();
 
     const loadingBtn = screen.getByRole('button', { name: 'Saving' });
     expect(loadingBtn).toBeDisabled();
     expect(loadingBtn).toHaveAttribute('aria-busy', 'true');
 
     expect(screen.getByText('Visible content')).toBeVisible();
+    expect(screen.getByText('Masked headline')).toBeVisible();
+    expect(screen.getByText('Tilted surface')).toBeVisible();
+    expect(screen.getByText('Magnetic action')).toBeVisible();
   });
 });

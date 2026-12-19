@@ -6,8 +6,8 @@ export const THEMES = Object.freeze({
 });
 
 export const THEME_META_COLORS = Object.freeze({
-  [THEMES.DARK]: '#0B0F19',
-  [THEMES.LIGHT]: '#F7F8FC',
+  [THEMES.DARK]: '#0A0E1A',
+  [THEMES.LIGHT]: '#F4F6FB',
 });
 
 /**

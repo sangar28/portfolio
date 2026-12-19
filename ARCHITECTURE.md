@@ -19,20 +19,23 @@ src/
     router.jsx              # Route table and browser router instance
   components/
     common/                 # Cross-cutting primitives (ThemeProvider, SkipLink, ScrollToTop,
-                            # ExternalLink, SectionContainer, Reveal, LazyRouteBoundary)
+                            # ExternalLink, SectionContainer, Reveal, TextMaskReveal,
+                            # TiltCard, MagneticButton, LazyRouteBoundary)
     layout/                 # Application frame (RootLayout, Footer)
     navigation/             # Responsive sticky Navbar with mobile drawer
     ui/                     # Reusable UI primitives (Button, IconButton, Badge,
                             # SectionHeader, Container, ThemeToggle, WorkspaceCard)
   sections/                 # Feature sections composed by pages
     Hero/
-      HeroSection.jsx       # Editorial hero intro, CTAs, and 2-column grid (#hero)
-      HeroVisual.jsx        # Custom Engineer's Digital Workspace code/spec panel
+      HeroSection.jsx       # Kinetic hero typography, actions, scroll cue, and 3D stage (#hero)
+      HeroVisualStage.jsx   # Responsive/WebGL/reduced-motion 3D boundary & fallback switcher
+      HeroScene3D.jsx       # Lazy-loaded React Three Fiber + Drei 3D System Core
+      HeroFallbackVisual.jsx # Zero-GPU SVG/CSS orbital centerpiece fallback
     About/
-      AboutSection.jsx      # Verified introduction, philosophy, and focus areas (#about)
+      AboutSection.jsx      # Asymmetric editorial bio, philosophy, and focus index (#about)
     Skills/
-      SkillsSection.jsx     # Categorized technical stack grid (#skills)
-      SkillCategory.jsx     # Reusable skill category card with mapped icon
+      SkillsSection.jsx     # Interactive skill constellation + architectural index (#skills)
+      SkillConstellation.jsx # Accessible SVG/button node network driven by skills.js
     Projects/
       FeaturedProjects.jsx  # 3-project homepage preview & View All CTA (#projects)
       ProjectPreviewMedia.jsx # Shared concept/screenshot preview renderer
@@ -108,11 +111,11 @@ e2e/
 - **`src/components/layout/`**: Owns page shell structure (`RootLayout` with `ScrollToTop`, `SkipLink`, `Navbar`, `<main id="main-content">`, `Outlet`, and `Footer`). Individual pages and sections own their `SectionContainer` / `Container` framing so full-bleed section dividers and consistent horizontal gutters work without nested padding.
 - **`src/components/navigation/`**: `Navbar` renders desktop section links (`Home`, `#about`, `#skills`, `#projects`, `#experience`, `#achievements`, `#contact`), `ThemeToggle`, `Download Resume` CTA, scroll state styling, active section highlighting, and accessible mobile drawer.
 - **`src/components/ui/`**: Theme-aware, domain-agnostic primitives (`Button`, `IconButton`, `Badge`, `SectionHeader`, `Container`, `ThemeToggle`, `WorkspaceCard`).
-- **`src/components/common/`**: Cross-cutting helpers (`ThemeProvider`, `SkipLink`, `ScrollToTop`, `ExternalLink`, `SectionContainer`, `Reveal`).
-- **`src/pages/`**: Thin route views that set document titles (`useDocumentTitle`) and compose sections/cards.
-- **`src/sections/`**: Self-contained homepage and feature sections (`HeroSection` + `HeroVisual`, `AboutSection`, `SkillsSection` + `SkillCategory`, `FeaturedProjects`, `ExperienceSection`, `AchievementsSection`, `CertificationsSection`, `EducationSection`, `ContactSection`) consuming centralized `src/data/*.js` modules.
+- **`src/components/common/`**: Cross-cutting helpers and motion primitives (`ThemeProvider`, `SkipLink`, `ScrollToTop`, `ExternalLink`, `SectionContainer`, `Reveal`, `TextMaskReveal`, `TiltCard`, `MagneticButton`, `LazyRouteBoundary`).
+- **`src/pages/`**: Thin route views that set document metadata (`usePageMetadata`) and compose sections/cards.
+- **`src/sections/`**: Self-contained homepage and feature sections (`HeroSection` + lazy `HeroVisualStage` / `HeroScene3D` / `HeroFallbackVisual`, asymmetric `AboutSection`, interactive `SkillsSection` + `SkillConstellation`, flagship bento `FeaturedProjects` + `ProjectPreviewMedia`, editorial `ExperienceSection`, `AchievementsSection`, `CertificationsSection`, conditional `EducationSection`, `ContactSection`) consuming centralized `src/data/*.js` modules.
 - **`src/data/`**: Single source of truth for verified portfolio content.
-- **`src/utils/`**: Pure helpers for theme (`theme.js`), reduced-motion-safe scroll (`scroll.js`), and class composition (`cn.js`).
+- **`src/utils/`**: Pure helpers for theme (`theme.js`), reduced-motion-safe scroll (`scroll.js`), SEO metadata (`seo.js`), and class composition (`cn.js`).
 
 ## 4. Routing, Lazy Loading & Chunk Strategy
 
@@ -124,7 +127,8 @@ e2e/
 | `*` | `NotFoundPage` | `React.lazy` + `LazyRoute` | Accessible custom 404 fallback |
 
 - Secondary routes (`/projects`, `/projects/:slug`, `*`) are lazy-loaded via `React.lazy` and wrapped in `LazyRoute` (`RouteErrorBoundary` + `Suspense`) so case-study code is excluded from the initial homepage bundle and chunk-load errors recover gracefully.
-- `vite.config.js` configures `build.rolldownOptions.output.codeSplitting.groups` to separate `react-vendor` (`react`, `react-dom`, `react-router-dom`) and `motion-vendor` (`framer-motion`) for long-term caching and sub-500 kB chunks.
+- `HeroVisualStage` lazily imports `HeroScene3D` only on desktop viewports with WebGL support and normal motion preferences; Three.js / R3F / Drei stay isolated in `three-vendor` and never load on `/projects`, `/projects/:slug`, mobile viewports, or reduced-motion sessions.
+- `vite.config.js` configures `build.rolldownOptions.output.codeSplitting.groups` to separate `react-vendor` (`react`, `react-dom`, `react-router-dom`), `motion-vendor` (`framer-motion`), and `three-vendor` (`three`, `@react-three/*`, `three-stdlib`).
 - When a section anchor (`/#about`, `/#projects`, etc.) is clicked from another route (such as `/projects`), React Router navigates to `/` with the hash and `ScrollToTop` scrolls cleanly to the matching element ID while respecting sticky header offset (`scroll-padding-top` / `scroll-mt-20`).
 
 ## 5. Testing Strategy

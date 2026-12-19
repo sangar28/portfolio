@@ -52,7 +52,7 @@ export function ProjectGallery({ project, index = 0 }) {
       if (event.key === 'Escape') {
         closeShot();
       } else if (event.key === 'Tab') {
-        // Keep focus inside the lightbox dialog while it is open.
+        // Keep keyboard focus inside the modal lightbox while open.
         event.preventDefault();
         closeButtonRef.current?.focus();
       }
@@ -64,20 +64,23 @@ export function ProjectGallery({ project, index = 0 }) {
 
   return (
     <Reveal triggerOnMount delay={0.14}>
-      <section aria-labelledby="project-gallery-heading" className="space-y-5">
-        <div className="space-y-1">
-          <p className="tech-label text-primary">Visual Walkthrough</p>
-          <h2 id="project-gallery-heading" className="font-heading text-2xl font-bold text-text">
+      <section aria-labelledby="project-gallery-heading" className="space-y-6">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <p className="tech-label text-primary">Visual Walkthrough</p>
+          </div>
+          <h2 id="project-gallery-heading" className="font-heading text-2xl font-bold text-text sm:text-3xl">
             Screenshots &amp; Interface Concept
           </h2>
         </div>
 
         {screenshots.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {screenshots.map((shot) => (
               <figure
                 key={shot.src}
-                className="overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-sm)]"
+                className="overflow-hidden rounded-2xl border border-border-strong bg-surface/90 shadow-[var(--shadow-sm)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
                   <img
@@ -104,32 +107,38 @@ export function ProjectGallery({ project, index = 0 }) {
             ))}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-sm)]">
-            <div className="mx-auto max-w-2xl p-4 sm:p-6">
-              <div className="overflow-hidden rounded-xl border border-border">
-                <ProjectPreviewMedia project={project} index={index} />
+          <div className="overflow-hidden rounded-2xl border border-border-strong bg-surface/90 shadow-[var(--shadow-sm)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <ProjectPreviewMedia project={project} index={index} featured />
               </div>
-            </div>
 
-            <div className="flex flex-col justify-between gap-3 border-t border-border bg-surface-muted/60 px-5 py-4 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-2.5">
-                <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <div className="space-y-0.5">
-                  <p className="font-mono text-xs font-medium text-text">
-                    Interface Concept Preview
+              <div className="flex flex-col justify-between gap-4 p-6 sm:p-7 lg:col-span-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary">
+                      <ImageIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Interface Concept Preview</span>
+                    </span>
+                    <Badge variant="warning">Concept Only</Badge>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-text-secondary">
+                    This schematic visual represents the verified workflow concept for{' '}
+                    <span className="font-medium text-text">{project.title}</span> and is not a captured production screenshot.
                   </p>
-                  <p className="text-xs text-text-secondary">
-                    Actual application screenshots have not been added yet and are expected in{' '}
-                    <code className="rounded bg-surface-elevated px-1 py-0.5 text-[11px] text-text">
+                </div>
+
+                <div className="border-t border-border pt-4">
+                  <p className="font-mono text-[11px] leading-relaxed text-text-muted">
+                    Original application screenshots will display automatically once added to{' '}
+                    <code className="rounded bg-surface-elevated px-1.5 py-0.5 text-text">
                       public{project.screenshotDir}
                     </code>
                     .
                   </p>
                 </div>
               </div>
-              <Badge variant="warning" className="self-start shrink-0 sm:self-center">
-                Concept Only
-              </Badge>
             </div>
           </div>
         )}
@@ -139,11 +148,11 @@ export function ProjectGallery({ project, index = 0 }) {
             role="dialog"
             aria-modal="true"
             aria-label={activeShot.caption}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-4 backdrop-blur-sm"
             onClick={closeShot}
           >
             <div
-              className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-xl border border-border-strong bg-surface shadow-[var(--shadow-lg)]"
+              className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[var(--shadow-lg)]"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-center justify-between border-b border-border px-4 py-3">

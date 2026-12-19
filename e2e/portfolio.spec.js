@@ -21,6 +21,17 @@ async function captureCleanFullPage(page, filename) {
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, filename), fullPage: true });
 }
 
+async function captureSectionWithHeaderClearance(page, selector, outputPath) {
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 84;
+    window.scrollTo(0, Math.max(0, top));
+  }, selector);
+  await page.waitForTimeout(550);
+  await page.locator(selector).screenshot({ path: outputPath });
+}
+
 async function setTheme(page, targetTheme) {
   const current = await page.locator('html').getAttribute('data-theme');
   if (current !== targetTheme) {
@@ -58,6 +69,7 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
   test('verifies homepage, Core Web Vitals, initial load transfer, themes, and desktop nav', async ({
     page,
   }) => {
+    test.setTimeout(120000);
     const guards = attachRuntimeGuards(page);
 
     await page.addInitScript(() => {
@@ -92,8 +104,9 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
 
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(
-      page.getByRole('heading', { level: 1, name: /building ideas into real-world software\./i })
+      page.getByRole('heading', { level: 1, name: /sangara\s+narayanan s/i })
     ).toBeVisible();
+    await expect(page.locator('#hero').getByText(/illustrative profile/i)).toBeVisible();
     await expect(page).toHaveTitle('Sangara Narayanan S | Java Full Stack Developer');
 
     // Measure initial JS/CSS resource footprint on /
@@ -121,22 +134,99 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
     expect(loadedFiles).not.toContain('ProjectsPage');
     expect(loadedFiles).not.toContain('ProjectDetailsPage');
 
-    // Verify theme detection, switching, persistence, and capture dark + light homepage shots
+    // Wait for lazy 3D System Core (or fallback) to settle on Hero
+    const heroStage = page.locator('#hero [data-scene-mode]');
+    await expect(heroStage).toBeVisible();
+    await page.waitForTimeout(500);
+
+    // Verify theme detection, switching, persistence, and capture dark + light R2 shots
     const initialTheme = await page.locator('html').getAttribute('data-theme');
     expect(['dark', 'light']).toContain(initialTheme);
 
     await setTheme(page, 'dark');
+    if (SCREENSHOT_DIR) {
+      fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(450);
+      await page.locator('#hero').screenshot({ path: path.join(SCREENSHOT_DIR, 'hero-dark.png') });
+      await captureSectionWithHeaderClearance(page, '#about', path.join(SCREENSHOT_DIR, 'about-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#skills', path.join(SCREENSHOT_DIR, 'skills-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#projects', path.join(SCREENSHOT_DIR, 'projects-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#experience', path.join(SCREENSHOT_DIR, 'experience-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#achievements', path.join(SCREENSHOT_DIR, 'achievements-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#certifications', path.join(SCREENSHOT_DIR, 'certifications-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#coding', path.join(SCREENSHOT_DIR, 'coding-dark.png'));
+      await captureSectionWithHeaderClearance(page, '#contact', path.join(SCREENSHOT_DIR, 'contact-dark.png'));
+    }
     await captureCleanFullPage(page, 'homepage-dark.png');
 
     await setTheme(page, 'light');
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.waitForTimeout(450);
+    if (SCREENSHOT_DIR) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(450);
+      await page.locator('#hero').screenshot({ path: path.join(SCREENSHOT_DIR, 'hero-light.png') });
+      await captureSectionWithHeaderClearance(page, '#about', path.join(SCREENSHOT_DIR, 'about-light.png'));
+      await captureSectionWithHeaderClearance(page, '#skills', path.join(SCREENSHOT_DIR, 'skills-light.png'));
+      await captureSectionWithHeaderClearance(page, '#projects', path.join(SCREENSHOT_DIR, 'projects-light.png'));
+      await captureSectionWithHeaderClearance(page, '#experience', path.join(SCREENSHOT_DIR, 'experience-light.png'));
+      await captureSectionWithHeaderClearance(page, '#achievements', path.join(SCREENSHOT_DIR, 'achievements-light.png'));
+      await captureSectionWithHeaderClearance(page, '#certifications', path.join(SCREENSHOT_DIR, 'certifications-light.png'));
+      await captureSectionWithHeaderClearance(page, '#coding', path.join(SCREENSHOT_DIR, 'coding-light.png'));
+      await captureSectionWithHeaderClearance(page, '#contact', path.join(SCREENSHOT_DIR, 'contact-light.png'));
+    }
     await captureCleanFullPage(page, 'homepage-light.png');
 
-    // Keyboard & desktop navigation test
+    // Interactive Skill category keyboard check
+    const skillsSection = page.locator('#skills');
+    const categoryGroup = skillsSection.getByRole('group', { name: /select skill category/i });
+    const backendBtn = categoryGroup.getByRole('button', { name: 'Backend' });
+    await backendBtn.focus();
+    await page.keyboard.press('Enter');
+    await expect(backendBtn).toHaveAttribute('aria-pressed', 'true');
+
+    // Featured projects scope distinction & QuickBite repository-only guarantee
+    const projectsSection = page.locator('#projects');
+    await expect(projectsSection.getByRole('heading', { name: /ipl 2026/i })).toBeVisible();
+    await expect(projectsSection.getByText('Team project')).toBeVisible();
+
+    // Coding Profiles verification
+    const codingSection = page.locator('#coding');
+    await expect(codingSection.getByRole('heading', { name: /leetcode/i })).toBeVisible();
+    await expect(codingSection.getByRole('heading', { name: /hackerrank/i })).toBeVisible();
+    await expect(codingSection.getByText('5 stars in C')).toBeVisible();
+
+    // Contact links verification
+    const contactSection = page.locator('#contact');
+    await expect(contactSection.getByRole('link', { name: /email sangara/i })).toHaveAttribute(
+      'href',
+      /^mailto:/
+    );
+    for (const channel of ['GitHub', 'LinkedIn', 'LeetCode', 'HackerRank']) {
+      await expect(
+        contactSection.getByRole('link', { name: new RegExp(channel, 'i') })
+      ).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+
+    // Keyboard & desktop single-line navigation check
     const nav = page.getByRole('navigation', { name: /primary navigation/i });
-    for (const label of ['About', 'Skills', 'Projects', 'Experience', 'Achievements', 'Contact']) {
-      await expect(nav.getByRole('link', { name: label })).toBeVisible();
+    for (const label of [
+      'Home',
+      'About',
+      'Skills',
+      'Projects',
+      'Experience',
+      'Achievements',
+      'Certifications',
+      'Coding Profiles',
+      'Contact',
+    ]) {
+      const link = nav.getByRole('link', { name: label });
+      await expect(link).toBeVisible();
+      const box = await link.boundingBox();
+      expect(box.height).toBeLessThanOrEqual(36);
     }
     await nav.getByRole('link', { name: 'Experience' }).click();
     await expect(page.locator('#experience')).toBeInViewport();
@@ -157,6 +247,7 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
   test('verifies project archive, all 4 case studies in dark & light themes, 404, and SEO', async ({
     page,
   }) => {
+    test.setTimeout(120000);
     const guards = attachRuntimeGuards(page);
 
     await page.goto('/projects', { waitUntil: 'networkidle' });
@@ -165,6 +256,17 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
       page.getByRole('heading', { level: 1, name: /projects & case studies/i })
     ).toBeVisible();
     await expect(page.getByText('4 Verified Projects')).toBeVisible();
+
+    // Ensure 3D dependencies are NOT loaded on /projects
+    const projectsLoadedJs = await page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .filter((r) => r.name.endsWith('.js'))
+        .map((r) => r.name)
+        .join(',')
+    );
+    expect(projectsLoadedJs).not.toContain('three-vendor');
+    expect(projectsLoadedJs).not.toContain('HeroScene3D');
 
     await setTheme(page, 'dark');
     await captureCleanFullPage(page, 'projects-archive-dark.png');
@@ -180,6 +282,15 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
 
     // IPL 2026 in dark and light themes
     await page.goto('/projects/ipl-2026', { waitUntil: 'networkidle' });
+    const detailLoadedJs = await page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .filter((r) => r.name.endsWith('.js'))
+        .map((r) => r.name)
+        .join(',')
+    );
+    expect(detailLoadedJs).not.toContain('three-vendor');
+    expect(detailLoadedJs).not.toContain('HeroScene3D');
     await expect(page).toHaveTitle(/ipl 2026/i);
     await expect(page.getByRole('heading', { name: /system architecture/i })).toBeVisible();
     await setTheme(page, 'dark');
@@ -187,7 +298,8 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
     await setTheme(page, 'light');
     await captureCleanFullPage(page, 'project-ipl-2026-light.png');
 
-    // QuickBite (no live URL)
+    // QuickBite (no live URL, team vs individual ownership)
+    await page.waitForTimeout(350);
     await page.getByRole('link', { name: /next project/i }).click();
     await expect(page.getByRole('heading', { level: 1, name: /quickbite/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /open live site/i })).toHaveCount(0);
@@ -195,16 +307,32 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
       'rel',
       'noopener noreferrer'
     );
+    await expect(page.getByRole('navigation', { name: /breadcrumb/i })).toBeVisible();
+    await setTheme(page, 'dark');
+    await captureCleanFullPage(page, 'project-quickbite-dark.png');
+    await setTheme(page, 'light');
+    await captureCleanFullPage(page, 'project-quickbite-light.png');
 
     // Flixx
+    await page.waitForTimeout(350);
     await page.getByRole('link', { name: /next project/i }).click();
     await expect(page.getByRole('heading', { level: 1, name: /flixx/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /open live site/i })).toBeVisible();
+    await setTheme(page, 'dark');
+    await captureCleanFullPage(page, 'project-flixx-dark.png');
+    await setTheme(page, 'light');
+    await captureCleanFullPage(page, 'project-flixx-light.png');
 
     // EchoPolish (omits unverified sections)
+    await page.waitForTimeout(350);
     await page.getByRole('link', { name: /next project/i }).click();
     await expect(page.getByRole('heading', { level: 1, name: /echopolish/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /verified technologies/i })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: /system architecture/i })).toHaveCount(0);
+    await setTheme(page, 'dark');
+    await captureCleanFullPage(page, 'project-echopolish-dark.png');
+    await setTheme(page, 'light');
+    await captureCleanFullPage(page, 'project-echopolish-light.png');
 
     // Browser back/forward
     await page.goBack();
@@ -257,6 +385,9 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
       }
 
       if (vp.width === 390) {
+        await page.goto('/');
+        await expect(page.locator('#hero [data-scene-mode="fallback"]')).toBeVisible();
+
         await page.goto('/projects');
         const menuBtn = page.getByRole('button', { name: /open navigation menu/i });
         await menuBtn.click();
@@ -274,6 +405,21 @@ test.describe('SANGARA. End-to-End Browser Verification', () => {
         await expect(page).toHaveURL(/\/#about$/);
       }
     }
+
+    expect(guards.consoleErrors).toEqual([]);
+    expect(guards.pageErrors).toEqual([]);
+    expect(guards.failedRequests).toEqual([]);
+  });
+
+  test('uses static fallback when prefers-reduced-motion is reduced', async ({ page }) => {
+    const guards = attachRuntimeGuards(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    const fallback = page.locator('#hero [data-scene-mode="fallback"]');
+    await expect(fallback).toBeVisible();
+    await expect(fallback).toHaveAttribute('data-fallback-reason', 'reduced-motion');
 
     expect(guards.consoleErrors).toEqual([]);
     expect(guards.pageErrors).toEqual([]);

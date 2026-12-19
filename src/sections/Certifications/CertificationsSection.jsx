@@ -1,7 +1,16 @@
-import { Award, Clock, Download, ExternalLink as ExternalLinkIcon, FileCheck2, FileText, Image as ImageIcon } from 'lucide-react';
+import {
+  Award,
+  Clock,
+  Download,
+  ExternalLink as ExternalLinkIcon,
+  FileCheck2,
+  FileText,
+  Image as ImageIcon,
+} from 'lucide-react';
 import { ExternalLink } from '../../components/common/ExternalLink';
 import { Reveal } from '../../components/common/Reveal';
 import { SectionContainer } from '../../components/common/SectionContainer';
+import { TiltCard } from '../../components/common/TiltCard';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { SectionHeader } from '../../components/ui/SectionHeader';
@@ -19,62 +28,69 @@ function getFileExtensionLabel(filename) {
   return parts.length > 1 ? parts.pop().toUpperCase() : 'FILE';
 }
 
-function CertificatePreview({ cert }) {
+function CertificateAssetFooter({ cert }) {
   const formatLabel = getFileExtensionLabel(cert.sourceFilename);
   const isImage = isImageAsset(cert.sourceFilename);
 
   if (cert.assetAvailable) {
-    if (isImage) {
-      return (
-        <div className="aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-surface-muted">
-          <img
-            src={cert.assetPath}
-            alt={`${cert.title} certificate`}
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      );
-    }
-
     return (
-      <div className="flex aspect-[16/10] w-full flex-col justify-between rounded-lg border border-border bg-surface-elevated/60 p-3.5 workspace-grid-bg">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-primary">
+      <div className="space-y-3 border-t border-border pt-4">
+        {isImage ? (
+          <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-surface-muted">
+            <img
+              src={cert.assetPath}
+              alt={`${cert.title} certificate`}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-accent-text">
             <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{formatLabel} Document</span>
+            <span>{formatLabel} Credential Ready</span>
           </span>
-          <Badge variant="success">Available</Badge>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <ExternalLink
+            href={cert.assetPath}
+            className="font-mono text-xs font-medium text-primary hover:underline"
+          >
+            <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>View Certificate</span>
+          </ExternalLink>
+
+          <Button
+            href={cert.assetPath}
+            download={cert.sourceFilename}
+            variant="secondary"
+            size="sm"
+            leftIcon={<Download className="h-3.5 w-3.5" />}
+          >
+            Download
+          </Button>
         </div>
-        <p className="truncate font-mono text-[11px] text-text-secondary">
-          {cert.sourceFilename}
-        </p>
       </div>
     );
   }
 
   return (
-    <div className="flex aspect-[16/10] w-full flex-col justify-between rounded-lg border border-dashed border-border-strong bg-surface-muted/75 p-3.5 workspace-grid-bg">
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-text-muted">
-          {isImage ? (
-            <ImageIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-          ) : (
-            <FileText className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-          )}
-          <span>{formatLabel} Credential</span>
+    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
+      <div className="flex min-w-0 items-center gap-2">
+        {isImage ? (
+          <ImageIcon className="h-3.5 w-3.5 shrink-0 text-accent-text" aria-hidden="true" />
+        ) : (
+          <FileText className="h-3.5 w-3.5 shrink-0 text-accent-text" aria-hidden="true" />
+        )}
+        <span
+          className="truncate font-mono text-[11px] text-text-muted"
+          title={cert.sourceFilename}
+        >
+          {cert.sourceFilename}
         </span>
-        <Badge variant="warning">Pending Upload</Badge>
       </div>
 
-      <div className="space-y-1">
-        <p className="font-mono text-[11px] text-text-secondary truncate" title={cert.sourceFilename}>
-          {cert.sourceFilename}
-        </p>
-        <p className="text-[11px] text-text-muted">
-          Preview &amp; download activate once file is added to public/assets/certificates/.
-        </p>
-      </div>
+      <Badge variant="warning">Pending Upload</Badge>
     </div>
   );
 }
@@ -84,37 +100,50 @@ export function CertificationsSection({ items = certificates }) {
     <SectionContainer
       id="certifications"
       labelledBy="certifications-heading"
+      containerSize="wide"
       className="border-b border-border/70"
     >
-      <div className="space-y-10">
+      <div className="space-y-12">
         <Reveal>
           <SectionHeader
-            eyebrow="06 / Certifications"
-            heading="Credential Library"
+            align="center"
+            eyebrow="Learning"
+            heading="Certifications"
             headingId="certifications-heading"
-            description="Verified technical, design, and engineering certifications across Java algorithms, AI, incubation, and CAD."
+            description="Six verified credentials across software engineering, deep learning, design thinking, incubation, and CAD."
           />
         </Reveal>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((cert, index) => (
             <Reveal key={cert.id} delay={index * 0.04} className="h-full">
-              <article className="flex h-full flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-sm)] transition-colors hover:border-primary/45">
-                <div className="space-y-4">
-                  <CertificatePreview cert={cert} />
+              <TiltCard maxTilt={2}>
+                <article className="glass-panel relative flex h-full flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-border-strong p-6 shadow-[var(--shadow-sm)] transition-colors hover:border-primary/45">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px gradient-brand opacity-75"
+                  />
 
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="tech-label text-primary">{cert.provider}</span>
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="gradient-brand inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[var(--shadow-sm)]"
+                      >
+                        <Award className="h-4 w-4" />
+                      </span>
                       <span className="font-mono text-xs text-text-muted">{cert.year}</span>
                     </div>
 
-                    <h3 className="font-heading text-base font-semibold leading-snug text-text">
-                      {cert.title}
-                    </h3>
+                    <div className="space-y-1.5">
+                      <p className="tech-label text-accent-text">{cert.provider}</p>
+                      <h3 className="font-heading text-lg font-bold leading-snug text-text">
+                        {cert.title}
+                      </h3>
+                    </div>
 
                     {(cert.award || cert.score || cert.duration) && (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {cert.award && (
                           <Badge variant="success" icon={<Award className="h-3 w-3" />}>
                             {cert.award}
@@ -129,36 +158,10 @@ export function CertificationsSection({ items = certificates }) {
                       </div>
                     )}
                   </div>
-                </div>
 
-                <div className="border-t border-border pt-3.5">
-                  {cert.assetAvailable ? (
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <ExternalLink
-                        href={cert.assetPath}
-                        className="font-mono text-xs font-medium text-primary hover:underline"
-                      >
-                        <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>View Certificate</span>
-                      </ExternalLink>
-
-                      <Button
-                        href={cert.assetPath}
-                        download={cert.sourceFilename}
-                        variant="secondary"
-                        size="sm"
-                        leftIcon={<Download className="h-3.5 w-3.5" />}
-                      >
-                        Download
-                      </Button>
-                    </div>
-                  ) : (
-                    <p className="font-mono text-[11px] text-text-muted">
-                      Original document not yet uploaded to workspace
-                    </p>
-                  )}
-                </div>
-              </article>
+                  <CertificateAssetFooter cert={cert} />
+                </article>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

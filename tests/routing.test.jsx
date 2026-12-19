@@ -28,10 +28,10 @@ describe('Application routing', () => {
     expect(
       within(main).getByRole('heading', {
         level: 1,
-        name: /building ideas into real-world software\./i,
+        name: /sangara narayanan s/i,
       })
     ).toBeInTheDocument();
-    expect(within(main).getByText(/hello, i'm sangara/i)).toBeInTheDocument();
+    expect(within(main).getByText(/hello, i'm/i)).toBeInTheDocument();
   });
 
   it('renders ProjectsPage at /projects', async () => {
@@ -80,7 +80,7 @@ describe('Application routing', () => {
     expect(
       within(main).getByRole('heading', {
         level: 1,
-        name: /building ideas into real-world software\./i,
+        name: /sangara narayanan s/i,
       })
     ).toBeInTheDocument();
   });

@@ -7,7 +7,6 @@ import { WorkspaceCard } from '../components/ui/WorkspaceCard';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { usePageMetadata } from '../hooks/useDocumentTitle';
-import { buildProjectJsonLd } from '../utils/seo';
 import { ProjectArchitecture } from '../sections/ProjectDetails/ProjectArchitecture';
 import { ProjectChallenges } from '../sections/ProjectDetails/ProjectChallenges';
 import { ProjectContributions } from '../sections/ProjectDetails/ProjectContributions';
@@ -17,6 +16,7 @@ import { ProjectHero } from '../sections/ProjectDetails/ProjectHero';
 import { ProjectNavigation } from '../sections/ProjectDetails/ProjectNavigation';
 import { ProjectOverview } from '../sections/ProjectDetails/ProjectOverview';
 import { ProjectTechStack } from '../sections/ProjectDetails/ProjectTechStack';
+import { buildProjectJsonLd } from '../utils/seo';
 
 export function ProjectDetailsPage() {
   const { slug } = useParams();
@@ -83,7 +83,7 @@ export function ProjectDetailsPage() {
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
 
   return (
-    <SectionContainer containerClassName="space-y-12">
+    <SectionContainer containerClassName="space-y-16 sm:space-y-20">
       <ProjectHero project={project} index={projectIndex} />
       <ProjectOverview project={project} />
       <ProjectFeatures project={project} />

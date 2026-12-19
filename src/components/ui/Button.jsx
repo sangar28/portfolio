@@ -4,19 +4,19 @@ import { cn } from '../../utils/cn';
 
 const BUTTON_VARIANTS = {
   primary:
-    'bg-primary text-primary-contrast border border-transparent hover:bg-primary-hover shadow-[var(--shadow-sm)]',
+    'btn-gradient border border-transparent hover:-translate-y-0.5',
   secondary:
-    'bg-surface-elevated text-text border border-border hover:border-border-strong hover:bg-surface',
+    'btn-outline-glass border hover:-translate-y-0.5',
   outline:
     'bg-transparent text-text border border-border-strong hover:border-primary hover:text-primary hover:bg-primary-soft',
   ghost:
-    'bg-transparent text-text-secondary border border-transparent hover:bg-surface-elevated hover:text-text',
+    'bg-transparent text-text-secondary border border-transparent hover:bg-surface-elevated/80 hover:text-text',
 };
 
 const BUTTON_SIZES = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-md',
-  md: 'h-10 px-4 text-xs sm:text-sm gap-2 rounded-lg',
-  lg: 'h-11 px-5 text-sm gap-2.5 rounded-lg',
+  sm: 'h-8 px-3.5 text-xs gap-1.5 rounded-full',
+  md: 'h-10 px-5 text-xs sm:text-sm gap-2 rounded-full',
+  lg: 'h-11 px-6 text-sm gap-2.5 rounded-full',
 };
 
 export function Button({
@@ -38,11 +38,11 @@ export function Button({
   const isDisabled = disabled || loading;
 
   const classes = cn(
-    'inline-flex items-center justify-center font-mono font-medium tracking-wide transition-colors select-none whitespace-nowrap',
+    'inline-flex items-center justify-center font-mono font-medium tracking-wide transition-all duration-200 select-none whitespace-nowrap',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     BUTTON_VARIANTS[variant] ?? BUTTON_VARIANTS.primary,
     BUTTON_SIZES[size] ?? BUTTON_SIZES.md,
-    isDisabled && 'pointer-events-none opacity-55 cursor-not-allowed',
+    isDisabled && 'pointer-events-none opacity-50 cursor-not-allowed shadow-none',
     className
   );
 
@@ -51,7 +51,11 @@ export function Button({
       {loading ? (
         <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
       ) : (
-        leftIcon && <span className="inline-flex shrink-0" aria-hidden="true">{leftIcon}</span>
+        leftIcon && (
+          <span className="inline-flex shrink-0" aria-hidden="true">
+            {leftIcon}
+          </span>
+        )
       )}
       <span>{children}</span>
       {!loading && rightIcon && (

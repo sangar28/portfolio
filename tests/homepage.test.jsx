@@ -29,30 +29,34 @@ describe('Homepage Milestone 3 sections', () => {
     const hero = document.getElementById('hero');
     expect(hero).toBeInTheDocument();
 
-    expect(within(hero).getByText("HELLO, I'M SANGARA")).toBeInTheDocument();
+    expect(within(hero).getByText("HELLO, I'M")).toBeInTheDocument();
     expect(
       within(hero).getByRole('heading', {
         level: 1,
-        name: /building ideas into real-world software\./i,
+        name: /sangara\s+narayanan s/i,
       })
     ).toBeInTheDocument();
-    expect(within(hero).getByText(profile.title)).toBeInTheDocument();
+    expect(within(hero).getAllByText(profile.title).length).toBeGreaterThanOrEqual(1);
     expect(within(hero).getByText(profile.introduction[0])).toBeInTheDocument();
-    expect(
-      within(hero).getByText(/focused on backend engineering, full-stack development/i)
-    ).toBeInTheDocument();
 
-    expect(within(hero).getByRole('link', { name: /explore my work/i })).toHaveAttribute(
+    expect(within(hero).getByRole('link', { name: /view projects/i })).toHaveAttribute(
       'href',
       '/#projects'
     );
-    expect(within(hero).getByRole('link', { name: /get in touch/i })).toHaveAttribute(
+    expect(within(hero).getByRole('link', { name: /contact me/i })).toHaveAttribute(
+      'href',
+      '/#contact'
+    );
+    expect(within(hero).getByRole('link', { name: profile.email })).toHaveAttribute(
       'href',
       `mailto:${profile.email}`
     );
+    expect(within(hero).getByRole('button', { name: /download resume/i })).toBeDisabled();
+    expect(within(hero).getByText(/illustrative profile/i)).toBeInTheDocument();
 
-    expect(within(hero).getByLabelText(/developer workspace specification/i)).toBeInTheDocument();
-    expect(within(hero).getByText('EngineerProfile.java')).toBeInTheDocument();
+    expect(
+      within(hero).getByLabelText(/distributed system core visual/i)
+    ).toBeInTheDocument();
   });
 
   it('renders About section with verified introduction, philosophy, and coding profiles', () => {
@@ -77,7 +81,8 @@ describe('Homepage Milestone 3 sections', () => {
     );
   });
 
-  it('renders all 6 skill categories without progress bars or percentage ratings', () => {
+  it('renders all 6 skill categories interactively without progress bars or percentage ratings', async () => {
+    const user = userEvent.setup();
     renderHomePage();
 
     const skills = document.getElementById('skills');
@@ -91,6 +96,12 @@ describe('Homepage Milestone 3 sections', () => {
     expect(within(skills).getByText('PostgreSQL')).toBeInTheDocument();
     expect(within(skills).queryByRole('progressbar')).not.toBeInTheDocument();
     expect(within(skills).queryByText(/%/)).not.toBeInTheDocument();
+
+    const categoryGroup = within(skills).getByRole('group', { name: /select skill category/i });
+    const backendPill = within(categoryGroup).getByRole('button', { name: 'Backend' });
+    expect(backendPill).toHaveAttribute('aria-pressed', 'false');
+    await user.click(backendPill);
+    expect(backendPill).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('renders 3 featured projects, handles missing QuickBite live URL, and links to project details', () => {
