@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sangara Narayanan S | Java Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Explore the portfolio of Sangara Narayanan S, a Java Full Stack Developer passionate about backend engineering, web development and building practical software solutions."
+    />
+    <meta name="author" content="Sangara Narayanan S" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0B0F19" />
+    <link rel="canonical" href="https://example.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SANGARA." />
+    <meta property="og:title" content="Sangara Narayanan S | Java Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Explore the portfolio of Sangara Narayanan S, a Java Full Stack Developer passionate about backend engineering, web development and building practical software solutions."
+    />
+    <meta property="og:url" content="https://example.com/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sangara Narayanan S | Java Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Explore the portfolio of Sangara Narayanan S, a Java Full Stack Developer passionate about backend engineering, web development and building practical software solutions."
+    />
+
+    <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Person & WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Sangara Narayanan S",
+            "jobTitle": "Java Full Stack Developer",
+            "url": "https://example.com/",
+            "email": "mailto:sangaranarayanan.s2023mech@sece.ac.in",
+            "sameAs": [
+              "https://github.com/sangar28",
+              "https://www.linkedin.com/in/sangara-narayanan-s/",
+              "https://leetcode.com/u/sangar___28/",
+              "https://www.hackerrank.com/profile/sangara_narayan1"
+            ],
+            "knowsAbout": [
+              "Java",
+              "Spring Boot",
+              "React",
+              "PostgreSQL",
+              "REST APIs",
+              "Full Stack Development"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "SANGARA.",
+            "url": "https://example.com/",
+            "description": "Explore the portfolio of Sangara Narayanan S, a Java Full Stack Developer passionate about backend engineering, web development and building practical software solutions."
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+      (function () {
+        var STORAGE_KEY = 'sangara-theme';
+        var THEME_COLORS = { dark: '#0B0F19', light: '#F7F8FC' };
+        var theme = 'dark';
+        try {
+          var saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+          ) {
+            theme = 'light';
+          }
+        } catch (e) {
+          theme = 'dark';
+        }
+        var root = document.documentElement;
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', THEME_COLORS[theme]);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

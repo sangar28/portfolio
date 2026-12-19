@@ -1,0 +1,113 @@
+/*
+ * SANGARA. Design Tokens
+ * Semantic color, typography, surface, status, shadow, and workspace tokens
+ * for dark and light themes.
+ */
+
+:root {
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --grid-size: 40px;
+  --header-height: 4rem;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0B0F19;
+  --color-surface: #141B2A;
+  --color-surface-elevated: #1A2336;
+  --color-surface-muted: #0F1524;
+
+  --color-primary: #4D8DFF;
+  --color-primary-hover: #6BA1FF;
+  --color-primary-soft: rgba(77, 141, 255, 0.14);
+  --color-primary-contrast: #081226;
+
+  --color-accent: #B8F36B;
+  --color-accent-text: #B8F36B;
+  --color-accent-soft: rgba(184, 243, 107, 0.14);
+  --color-accent-contrast: #0B1406;
+
+  --color-success: #34D399;
+  --color-success-text: #6EE7B7;
+  --color-success-soft: rgba(52, 211, 153, 0.14);
+  --color-success-border: rgba(52, 211, 153, 0.32);
+
+  --color-warning: #FBBF24;
+  --color-warning-text: #FCD34D;
+  --color-warning-soft: rgba(251, 191, 36, 0.14);
+  --color-warning-border: rgba(251, 191, 36, 0.32);
+
+  --color-text: #EEF2FF;
+  --color-text-secondary: #A6B3CC;
+  --color-text-muted: #8D9BB8;
+
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-border-strong: rgba(148, 163, 184, 0.3);
+
+  --color-grid-line: rgba(77, 141, 255, 0.038);
+  --color-glow-primary: rgba(77, 141, 255, 0.09);
+  --color-glow-accent: rgba(184, 243, 107, 0.05);
+  --color-focus-ring: #B8F36B;
+
+  --shadow-sm: 0 1px 2px rgba(3, 7, 18, 0.45);
+  --shadow-md: 0 12px 28px -12px rgba(3, 7, 18, 0.65);
+  --shadow-lg: 0 22px 44px -16px rgba(3, 7, 18, 0.78);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F0F3FA;
+  --color-surface-muted: #E9EEF8;
+
+  --color-primary: #2463D8;
+  --color-primary-hover: #1B4EB3;
+  --color-primary-soft: rgba(36, 99, 216, 0.1);
+  --color-primary-contrast: #FFFFFF;
+
+  --color-accent: #75A832;
+  --color-accent-text: #4F771E;
+  --color-accent-soft: rgba(117, 168, 50, 0.12);
+  --color-accent-contrast: #0E1525;
+
+  --color-success: #16A34A;
+  --color-success-text: #15803D;
+  --color-success-soft: rgba(22, 163, 74, 0.1);
+  --color-success-border: rgba(22, 163, 74, 0.28);
+
+  --color-warning: #D97706;
+  --color-warning-text: #B45309;
+  --color-warning-soft: rgba(217, 119, 6, 0.11);
+  --color-warning-border: rgba(217, 119, 6, 0.28);
+
+  --color-text: #0E1525;
+  --color-text-secondary: #475569;
+  --color-text-muted: #526075;
+
+  --color-border: rgba(15, 23, 42, 0.11);
+  --color-border-strong: rgba(15, 23, 42, 0.22);
+
+  --color-grid-line: rgba(36, 99, 216, 0.042);
+  --color-glow-primary: rgba(36, 99, 216, 0.06);
+  --color-glow-accent: rgba(117, 168, 50, 0.045);
+  --color-focus-ring: #2463D8;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 14px 30px -14px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 48px -18px rgba(15, 23, 42, 0.16);
+}
